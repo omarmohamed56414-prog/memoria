@@ -1,0 +1,304 @@
+:root {
+  --navy: #05070f;
+  --navy-2: #0a0e23;
+  --cream: #f6f0e4;
+  --gold: #e8c872;
+  --gold-2: #f2df9b;
+  --line: rgba(246, 240, 228, 0.14);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--navy);
+  color: var(--cream);
+  font-family: var(--sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#universe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(3, 4, 10, 0.85) 100%);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px clamp(18px, 4vw, 44px);
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.32em;
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(246, 240, 228, 0.06);
+  border: 1px solid var(--line);
+  color: var(--cream);
+  font: 500 12px/1 var(--sans);
+  letter-spacing: 0.08em;
+  padding: 9px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sound:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.sound-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.sound[aria-pressed="true"] .sound-dot {
+  opacity: 1;
+  box-shadow: 0 0 10px var(--gold);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: fixed;
+  left: 50%;
+  top: 15vh;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: min(720px, 88vw);
+  text-align: center;
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(34px, 6vw, 72px);
+  line-height: 1.04;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6);
+}
+
+.lede {
+  margin-top: 20px;
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: rgba(246, 240, 228, 0.78);
+  letter-spacing: 0.02em;
+}
+
+.cta {
+  margin-top: 34px;
+  pointer-events: auto;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #1a1305;
+  background: linear-gradient(120deg, var(--gold-2), var(--gold));
+  border: 0;
+  padding: 16px 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 10px 40px rgba(232, 200, 114, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 50px rgba(232, 200, 114, 0.35);
+}
+
+/* ---------- Planets (interactive layer over the canvas) ---------- */
+.planet-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.planet-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.planet-label {
+  position: fixed;
+  z-index: 4;
+  max-width: 260px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(10, 14, 35, 0.55);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.planet-label.show { opacity: 1; }
+
+.planet-label h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.planet-label p {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(246, 240, 228, 0.75);
+}
+
+.planet-label .explore {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hint {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 4vh;
+  z-index: 2;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(246, 240, 228, 0.5);
+  pointer-events: none;
+}
+
+.fade {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: var(--navy);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Lock interaction while travelling into a world */
+.is-traveling .planet-btn,
+.is-traveling .cta { pointer-events: none; }
+
+/* Focus rings for keyboard users */
+.sound:focus-visible,
+.cta:focus-visible,
+.planet-btn:focus-visible,
+.cta-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  .hero { top: 9vh; }
+  .cta { margin-top: 26px; }
+  .hint { bottom: 3vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet-label,
+  .cta { transition: none; }
+}
+
+/* ---------- Demo placeholder pages (/demo/*) ---------- */
+html.stub-html { overflow: auto; height: auto; }
+
+body.stub-page {
+  overflow: auto;
+  height: auto;
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(232, 200, 114, 0.08), transparent 60%),
+    var(--navy);
+}
+
+.stub-main {
+  max-width: 560px;
+  text-align: center;
+}
+
+.stub-main h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.1;
+  margin-top: 8px;
+}
+
+.stub-main .lede { margin-top: 18px; }
+
+.stub-main .note {
+  margin-top: 16px;
+  font-size: 13px;
+  color: rgba(246, 240, 228, 0.55);
+  line-height: 1.6;
+}
+
+.cta-link {
+  display: inline-block;
+  margin-top: 30px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  border: 1px solid rgba(232, 200, 114, 0.4);
+  padding: 14px 24px;
+  border-radius: 999px;
+}

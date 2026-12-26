@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Memoria Universe</title>
+  <meta name="description" content="Every story deserves its own universe. Memoria turns your memories into personalized digital experiences.">
+  <meta name="theme-color" content="#05070F">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <canvas id="universe" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="./">MEMORIA</a>
+    <button id="sound-toggle" class="sound" type="button" aria-pressed="false" aria-label="Sound off" disabled title="No soundtrack configured yet">
+      <span class="sound-dot" aria-hidden="true"></span>
+      <span class="sound-label">Sound off</span>
+    </button>
+  </header>
+
+  <main class="hero">
+    <p class="eyebrow">Memoria Universe</p>
+    <h1>Every story deserves its own universe.</h1>
+    <p class="lede">Turn your memories into something unforgettable.</p>
+    <button id="explore" class="cta" type="button">Explore the universe</button>
+  </main>
+
+  <nav id="planet-nav" class="planet-nav" aria-label="Choose a world"></nav>
+  <div id="planet-label" class="planet-label" role="status" aria-live="polite"></div>
+  <p class="hint">Choose a planet to enter its world</p>
+  <div id="fade" class="fade" aria-hidden="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/universe.js"></script>
+</body>
+</html>
