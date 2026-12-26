@@ -4,7 +4,7 @@ window.MEMORIA_CONFIG = {
   contactUrl: 'https://ig.me/m/ourmemoria_eg',
 
   // TikTok profile link used by the "Send us a DM on TikTok" button.
-  tiktokUrl: 'https://www.tiktok.com/@memoria.eg',
+  tiktokUrl: 'https://www.tiktok.com/@memoriaeg5',
 
   // Ambient soundtrack. Leave empty until a licensed or original track exists.
   // Example: 'assets/audio/ambient.mp3'
