@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omarmohamed56414-prog.github.io/memoria/sitemap.xml
