@@ -14,6 +14,8 @@
   const fadeEl = document.getElementById('fade');
   const exploreBtn = document.getElementById('explore');
   const soundBtn = document.getElementById('sound-toggle');
+  const travelEl = document.getElementById('travel');
+  const travelName = travelEl.querySelector('.travel-name');
 
   // ---------- Content & palette per world ----------
   // Positions are fractions of the viewport. Desktop and mobile have their own
@@ -170,6 +172,9 @@
     hoveredId = p.id;
     labelEl.classList.remove('show');
     document.body.classList.add('is-traveling');
+    travelName.textContent = p.name;
+    travelEl.style.opacity = '';
+    travelEl.classList.add('on');
   }
 
   const buttons = PLANETS.map((p) => {
@@ -490,6 +495,9 @@
       const e = tr.t < 0.5 ? 4 * tr.t * tr.t * tr.t : 1 - Math.pow(-2 * tr.t + 2, 3) / 2;
       camScale = 1 + e * (reduceMotion ? 0 : 9);
       fade = Math.max(0, (tr.t - 0.6) / 0.4);
+      // name fades in during the first half of the flight, then the screen fades out
+      const nameIn = Math.min(1, Math.max(0, (tr.t - 0.25) / 0.3));
+      travelEl.style.opacity = (nameIn * (1 - fade)).toFixed(3);
       if (tr.t >= 1 && !navigating) {
         navigating = true;
         window.location.href = cfg.demoBase + tr.p.id + '/';

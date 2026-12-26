@@ -48,13 +48,57 @@ html, body {
   padding: 22px clamp(18px, 4vw, 44px);
 }
 
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--cream);
+}
+
+.brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 18px rgba(232, 200, 114, 0.25);
+}
+
 .wordmark {
   font-family: var(--serif);
   font-weight: 600;
   font-size: 15px;
   letter-spacing: 0.32em;
   color: var(--cream);
-  text-decoration: none;
+}
+
+/* Travel overlay shown while the camera flies into a world */
+.travel {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+  opacity: 0;
+  text-align: center;
+}
+
+.travel-kicker {
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.travel-name {
+  font-family: var(--serif);
+  font-size: clamp(40px, 8vw, 96px);
+  line-height: 1;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.6);
 }
 
 .sound {
@@ -231,6 +275,9 @@ html, body {
 /* Lock interaction while travelling into a world */
 .is-traveling .planet-btn,
 .is-traveling .cta { pointer-events: none; }
+
+.hero { transition: opacity 0.5s ease; }
+.is-traveling .hero { opacity: 0; }
 
 /* Focus rings for keyboard users */
 .sound:focus-visible,

@@ -17,7 +17,10 @@
   <div class="vignette" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="wordmark" href="./">MEMORIA</a>
+    <a class="brand" href="./" aria-label="Memoria home">
+      <img src="assets/logo.jpg" alt="Memoria" width="44" height="44">
+      <span class="wordmark">MEMORIA</span>
+    </a>
     <button id="sound-toggle" class="sound" type="button" aria-pressed="false" aria-label="Sound off" disabled title="No soundtrack configured yet">
       <span class="sound-dot" aria-hidden="true"></span>
       <span class="sound-label">Sound off</span>
@@ -35,6 +38,7 @@
   <div id="planet-label" class="planet-label" role="status" aria-live="polite"></div>
   <p class="hint">Choose a planet to enter its world</p>
   <div id="fade" class="fade" aria-hidden="true"></div>
+  <div id="travel" class="travel" aria-hidden="true"><span class="travel-kicker">Entering</span><span class="travel-name"></span></div>
 
   <script src="js/config.js"></script>
   <script src="js/universe.js"></script>
