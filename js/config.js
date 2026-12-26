@@ -6,11 +6,6 @@ window.MEMORIA_CONFIG = {
   // TikTok profile link used by the "Send us a DM on TikTok" button.
   tiktokUrl: 'https://www.tiktok.com/@memoria.eg5',
 
-  // Ambient soundtrack. Leave empty until a licensed or original track exists.
-  // Example: 'assets/audio/ambient.mp3'
-  audioSrc: '',
-  audioVolume: 0.25,
-
   // Base path for the four worlds: demo/friends/, demo/pets/, demo/couples/, demo/family/
   demoBase: 'demo/',
 

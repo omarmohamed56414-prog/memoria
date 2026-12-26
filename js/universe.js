@@ -207,17 +207,12 @@
     buttons[0].focus({ preventScroll: true });
   });
 
-  // ---------- Sound (off until a track is configured and the visitor asks for it) ----------
-  if (cfg.audioSrc) {
-    const audio = new Audio(cfg.audioSrc);
-    audio.loop = true;
-    audio.volume = cfg.audioVolume;
+  // ---------- Sound (generated score, starts only when the visitor presses the toggle) ----------
+  if (window.MemoriaAmbient) {
     soundBtn.disabled = false;
-    soundBtn.title = 'Toggle music';
+    soundBtn.title = 'Toggle ambient music';
     soundBtn.addEventListener('click', () => {
-      const on = soundBtn.getAttribute('aria-pressed') !== 'true';
-      if (on) audio.play().catch(() => {});
-      else audio.pause();
+      const on = window.MemoriaAmbient.toggle();
       soundBtn.setAttribute('aria-pressed', String(on));
       soundBtn.setAttribute('aria-label', on ? 'Sound on, click to mute' : 'Sound off, click to play');
       soundBtn.querySelector('.sound-label').textContent = on ? 'Sound on' : 'Sound off';
