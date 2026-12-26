@@ -115,6 +115,8 @@
   let navigating = false;
   let camX = 0, camY = 0, camScale = 1, fade = 0;
   const pointer = { x: 0, y: 0, active: false };
+  let lastPointer = 'mouse';   // type of the last pointer used: 'mouse', 'touch' or 'pen'
+  let armedId = null;          // on touch, the world previewed by the first tap
 
   // ---------- Layout ----------
   function layout() {
@@ -131,6 +133,7 @@
       const size = p.sr * 2.4;
       p.btn.style.width = size + 'px';
       p.btn.style.height = size + 'px';
+      p.btn.style.setProperty('--ny', (p.sr * 1.2 + 10) + 'px');
     });
   }
 
@@ -159,7 +162,7 @@
     t.textContent = p.tagline;
     const e = document.createElement('span');
     e.className = 'explore';
-    e.textContent = 'Explore world \u2192';
+    e.textContent = lastPointer === 'touch' ? 'Tap again to enter \u2192' : 'Click to enter \u2192';
     labelEl.append(h, t, e);
     labelEl.classList.add('show');
   }
@@ -183,11 +186,28 @@
     b.className = 'planet-btn';
     b.dataset.world = p.id;
     b.setAttribute('aria-label', `Enter the ${p.name} world`);
-    b.addEventListener('pointerenter', () => setHover(p.id));
-    b.addEventListener('pointerleave', () => { if (hoveredId === p.id) setHover(null); });
+
+    // Permanent name under each planet, so visitors always know which world they are tapping
+    const name = document.createElement('span');
+    name.className = 'planet-name';
+    name.textContent = p.name;
+    b.appendChild(name);
+
+    b.addEventListener('pointerenter', () => { if (lastPointer !== 'touch') setHover(p.id); });
+    b.addEventListener('pointerleave', () => {
+      if (lastPointer !== 'touch' && hoveredId === p.id) setHover(null);
+    });
     b.addEventListener('focus', () => setHover(p.id));
     b.addEventListener('blur', () => { if (hoveredId === p.id) setHover(null); });
-    b.addEventListener('click', () => enter(p));
+    b.addEventListener('click', () => {
+      // Touch: the first tap previews the world, the second tap enters it.
+      if (lastPointer === 'touch' && armedId !== p.id) {
+        armedId = p.id;
+        setHover(p.id);
+        return;
+      }
+      enter(p);
+    });
     navEl.appendChild(b);
     p.btn = b;
     return b;
@@ -201,6 +221,15 @@
   }, { passive: true });
 
   document.addEventListener('pointerleave', () => { pointer.active = false; });
+
+  // Track the input type; a tap outside the planets cancels the preview.
+  window.addEventListener('pointerdown', (e) => {
+    lastPointer = e.pointerType || 'mouse';
+    if (lastPointer === 'touch' && !(e.target.closest && e.target.closest('.planet-btn'))) {
+      armedId = null;
+      setHover(null);
+    }
+  }, { passive: true });
 
   exploreBtn.addEventListener('click', () => {
     gatherLeft = reduceMotion ? 0.3 : GATHER_DUR;

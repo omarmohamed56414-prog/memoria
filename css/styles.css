@@ -208,6 +208,28 @@ html, body {
   -webkit-tap-highlight-color: transparent;
 }
 
+.planet-name {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--ny, 40px));
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+  opacity: 0.85;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.planet-btn:hover .planet-name,
+.planet-btn:focus-visible .planet-name {
+  opacity: 1;
+  color: var(--gold-2);
+}
+
 .planet-label {
   position: fixed;
   z-index: 4;
