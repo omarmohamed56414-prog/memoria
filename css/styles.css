@@ -337,6 +337,75 @@ body.stub-page {
   line-height: 1.6;
 }
 
+.world-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.world-actions .cta,
+.world-actions .cta-link {
+  margin-top: 0;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Price offer badge */
+.offer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  margin-top: 30px;
+  padding: 14px 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(232, 200, 114, 0.45);
+  background: linear-gradient(135deg, rgba(232, 200, 114, 0.14), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 12px 40px rgba(232, 200, 114, 0.12);
+}
+
+.offer-tag {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--gold-2), var(--gold));
+  color: #1a1305;
+  font: 700 10px/1 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.offer-was {
+  color: rgba(246, 240, 228, 0.5);
+  font-size: 18px;
+}
+
+.offer-now {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--gold-2);
+}
+
+.offer-save {
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a1305;
+  background: var(--gold);
+  padding: 7px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
 .cta-link {
   display: inline-block;
   margin-top: 30px;
@@ -346,6 +415,34 @@ body.stub-page {
   color: var(--gold);
   text-decoration: none;
   border: 1px solid rgba(232, 200, 114, 0.4);
-  padding: 14px 24px;
+  padding: 16px 26px;
   border-radius: 999px;
 }
+
+.cta-link[hidden] { display: none; }
+
+.back-link {
+  display: inline-block;
+  margin-top: 26px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(246, 240, 228, 0.6);
+  text-decoration: none;
+}
+
+.back-link:hover { color: var(--cream); }
+
+/* Each world glows in its planet colour */
+body[data-world="friends"] { --accent: 120, 190, 255; }
+body[data-world="pets"] { --accent: 120, 200, 120; }
+body[data-world="couples"] { --accent: 255, 126, 182; }
+body[data-world="family"] { --accent: 240, 190, 96; }
+
+body.stub-page {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(var(--accent, 232, 200, 114), 0.16), transparent 60%),
+    var(--navy);
+}
+
+.stub-main .eyebrow { color: rgb(var(--accent, 232, 200, 114)); }
